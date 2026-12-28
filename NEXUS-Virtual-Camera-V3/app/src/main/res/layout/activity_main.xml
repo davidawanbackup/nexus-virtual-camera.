@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#090B12" android:padding="18dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="NEXUS" android:textColor="#FFFFFF" android:textSize="28sp"
+        android:textStyle="bold" android:letterSpacing="0.12"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="VIRTUAL CAMERA / MEDIA ENGINE V3" android:textColor="#9CA3AF"
+        android:textSize="10sp" android:layout_marginBottom="12dp"/>
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        app:cardBackgroundColor="#111827" app:cardCornerRadius="22dp"
+        app:strokeColor="#273244" app:strokeWidth="1dp">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.camera.view.PreviewView android:id="@+id/cameraPreview"
+                android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <androidx.media3.ui.PlayerView android:id="@+id/videoPlayerView"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:visibility="gone" app:use_controller="true" app:resize_mode="fit"/>
+            <TextView android:id="@+id/statusText" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_gravity="top|start"
+                android:layout_margin="12dp" android:padding="9dp"
+                android:background="#CC111827" android:text="Preparing..."
+                android:textColor="#FFFFFF" android:textSize="11sp"/>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <TextView android:id="@+id/compatibilityText" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="10dp"
+        android:padding="11dp" android:background="#151C2A"
+        android:textColor="#CBD5E1" android:textSize="10sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="10dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/pickButton"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:text="Choose Video" android:textAllCaps="false" app:cornerRadius="12dp"
+            app:backgroundTint="#7C3AED"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/liveButton"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:layout_marginStart="7dp" android:text="Live Camera" android:textAllCaps="false"
+            app:cornerRadius="12dp" app:backgroundTint="#202938"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="5dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/loopButton"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:text="Loop: ON" android:textAllCaps="false" app:cornerRadius="11dp"
+            app:backgroundTint="#17202E"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/switchButton"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:layout_marginStart="6dp" android:text="Switch Cam" android:textAllCaps="false"
+            app:cornerRadius="11dp" app:backgroundTint="#17202E"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="5dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/backgroundButton"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:text="Start Background" android:textAllCaps="false" app:cornerRadius="11dp"
+            app:backgroundTint="#123329"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/stopBackgroundButton"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:layout_marginStart="6dp" android:text="Stop Background" android:textAllCaps="false"
+            app:cornerRadius="11dp" app:backgroundTint="#321B24"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:layout_marginTop="8dp"
+        android:text="BACKGROUND PLAYBACK ≠ SYSTEM-WIDE CAMERA"
+        android:textColor="#64748B" android:textSize="9sp"/>
+</LinearLayout>
