@@ -1,17 +1,18 @@
 
-name: Build NEXUS Virtual Camera APK
+name: Build NEXUS Virtual Camera V3
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build NEXUS APK
+    name: Build NEXUS Virtual Camera V3 APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -46,14 +47,14 @@ jobs:
           gradle --version
           sdkmanager --list_installed
 
-      - name: Build APK
-        working-directory: NEXUS-Virtual-Camera
+      - name: Build NEXUS V3 APK
+        working-directory: NEXUS-Virtual-Camera-V3
         run: gradle --no-daemon assembleDebug
 
-      - name: Upload APK
+      - name: Upload NEXUS V3 APK
         uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-Virtual-Camera-debug-apk
-          path: NEXUS-Virtual-Camera/app/build/outputs/apk/debug/app-debug.apk
+          name: NEXUS-Virtual-Camera-V3-debug-apk
+          path: NEXUS-Virtual-Camera-V3/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
